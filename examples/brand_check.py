@@ -26,7 +26,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request
 
-from dataxapi import BASE, need_key, say, urlopen
+from dataxapi import BASE, cell, need_key, say, urlopen
 
 SOURCE = say("gh-ai-answers-api", "gh-ai-answers-api-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
@@ -169,7 +169,7 @@ def main() -> None:
         writer = csv.writer(f)
         writer.writerow(say("AI 问题 状态 有没有提到品牌 引用情况 引用或来源网站 回答全文", "assistant question status brand sources sites answer").split())
         for row in rows:
-            writer.writerow(["'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v for v in row])
+            writer.writerow(map(cell, row))
     print(say(f"{answered} 个回答里 {hits} 个提到品牌。写到 {args.out}，实际花费 ${spent}。", f"{hits} of {answered} answers name the brand. Written to {args.out}. Charged ${spent}."))
 
 
