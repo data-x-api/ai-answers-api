@@ -8,6 +8,7 @@
 questions.txt 每行一个问题。中断了就用同一条命令再跑一次，会接着取，不会重复下单。
 想隔几天再问一轮，换一个 --state 和 --out。
 出错不收费。只用 Python 标准库，3.9 以上。
+English output: add --english, e.g. python3 brand_check.py --brand Acme --engine chatgpt,perplexity,gemini --english "best CRM for a small team"
 """
 
 from __future__ import annotations
@@ -25,22 +26,22 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from dataxapi import BASE, need_key
+from dataxapi import BASE, need_key, say
 
-SOURCE = "gh-ai-answers-api"
+SOURCE = say("gh-ai-answers-api", "gh-ai-answers-api-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
 # AI：名字、接口、一个回答多少钱（美元，2026-12-23；下单前会拿到实时报价）
 ENGINES = {
-    "doubao": ("豆包（网页版，未登录）", "doubao.answers.get", "0.0075"),
-    "doubao_app": ("豆包 App", "doubao.app.answers.get", "0.02292"),
-    "deepseek": ("DeepSeek 网页版", "deepseek.web.answers.get", "0.02292"),
-    "yuanbao": ("元宝网页版", "yuanbao.answers.get", "0.02292"),
-    "qwen": ("千问网页版", "qwen.answers.get", "0.0075"),
-    "kimi": ("Kimi App", "kimi.app.answers.get", "0.02292"),
-    "chatgpt": ("ChatGPT 网页版", "chatgpt.answers.get", "0.00216"),
-    "perplexity": ("Perplexity 网页版", "perplexity.answers.get", "0.00384"),
-    "gemini": ("Gemini 网页版", "gemini.answers.get", "0.0027"),
-    "google": ("Google AI 概览", "google_search.ai_overviews.get", "0.00192"),
+    "doubao": (say("豆包（网页版，未登录）", "Doubao web, signed out"), "doubao.answers.get", "0.0075"),
+    "doubao_app": (say("豆包 App", "Doubao app"), "doubao.app.answers.get", "0.02292"),
+    "deepseek": (say("DeepSeek 网页版", "DeepSeek"), "deepseek.web.answers.get", "0.02292"),
+    "yuanbao": (say("元宝网页版", "Yuanbao"), "yuanbao.answers.get", "0.02292"),
+    "qwen": (say("千问网页版", "Qwen"), "qwen.answers.get", "0.0075"),
+    "kimi": (say("Kimi App", "Kimi app"), "kimi.app.answers.get", "0.02292"),
+    "chatgpt": (say("ChatGPT 网页版", "ChatGPT"), "chatgpt.answers.get", "0.00216"),
+    "perplexity": (say("Perplexity 网页版", "Perplexity"), "perplexity.answers.get", "0.00384"),
+    "gemini": (say("Gemini 网页版", "Gemini"), "gemini.answers.get", "0.0027"),
+    "google": (say("Google AI 概览", "Google AI Overviews"), "google_search.ai_overviews.get", "0.00192"),
 }
 PER_JOB = 60  # 一单最多 60 个回答
 
@@ -61,26 +62,27 @@ def ask(path: str, body: dict | None = None, **headers: str) -> dict:
             # 同一个幂等键重发是安全的：已经下过的单不会再下一次。
             if wait is None or error.code not in (429, 500, 502, 503, 504):
                 try:
-                    text = json.loads(text).get("message_zh") or text
+                    text = json.loads(text).get(say("message_zh", "message")) or text
                 except ValueError:
                     pass
-                raise SystemExit(f"没成：{text}（HTTP {error.code}）") from error
+                raise SystemExit(say(f"没成：{text}（HTTP {error.code}）", f"Failed: {text} (HTTP {error.code})")) from error
         except OSError as error:
             if wait is None:
-                raise SystemExit(f"连不上接口：{error}。稍后用同一条命令再跑，会接着取。") from error
+                raise SystemExit(say(f"连不上接口：{error}。稍后用同一条命令再跑，会接着取。", f"Cannot reach the API: {error}. Run the same command again later and it picks up where it stopped.")) from error
         time.sleep(wait)
     raise AssertionError
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="看几家 AI 的回答里有没有提到你的品牌")
-    parser.add_argument("questions", nargs="*", help="问题，每个用引号括起来")
-    parser.add_argument("--file", help="问题文件，每行一个")
-    parser.add_argument("--brand", required=True, help="品牌名，几种写法用逗号隔开")
-    parser.add_argument("--engine", default="doubao,chatgpt", help="逗号分隔：" + ",".join(ENGINES))
-    parser.add_argument("--state", default="job.json", help="下单记录，中断后靠它接着取")
+    parser = argparse.ArgumentParser(description=say("看几家 AI 的回答里有没有提到你的品牌", "Check whether AI assistants name your brand, and which pages they cite"))
+    parser.add_argument("questions", nargs="*", help=say("问题，每个用引号括起来", "the questions, each in quotes"))
+    parser.add_argument("--file", help=say("问题文件，每行一个", "a file of questions, one per line"))
+    parser.add_argument("--brand", required=True, help=say("品牌名，几种写法用逗号隔开", "the brand; separate its spellings with commas"))
+    parser.add_argument("--engine", default="doubao,chatgpt", help=say("逗号分隔：", "comma-separated: ") + ",".join(ENGINES))
+    parser.add_argument("--state", default="job.json", help=say("下单记录，中断后靠它接着取", "the record of the submitted job, used to resume"))
     parser.add_argument("--out", default="answers.csv")
-    parser.add_argument("--yes", action="store_true", help="确认提交（不加只报价）")
+    parser.add_argument("--yes", action="store_true", help=say("确认提交（不加只报价）", "submit it (without it, only the price is shown)"))
+    parser.add_argument("--english", action="store_true", help="English output and CSV headers")
     args = parser.parse_args()
 
     questions = list(args.questions)
@@ -89,28 +91,31 @@ def main() -> None:
     engines = [e.strip() for e in args.engine.split(",") if e.strip()]
     brands = [b.strip().lower() for b in args.brand.split(",") if b.strip()]
     if not questions or not brands:
-        parser.error("至少给一个问题和一个品牌名")
+        parser.error(say("至少给一个问题和一个品牌名", "give at least one question and one brand"))
     if [e for e in engines if e not in ENGINES]:
-        parser.error(f"可选的 AI：{', '.join(ENGINES)}")
+        parser.error(say("可选的 AI：", "choose from: ") + ", ".join(ENGINES))
     plan = [(e, q) for q in questions for e in engines]
     if len(plan) > PER_JOB:
-        parser.error(f"一次最多 {PER_JOB} 个回答，现在是 {len(plan)} 个，分几次跑（换一个 --state 和 --out）")
+        parser.error(say(f"一次最多 {PER_JOB} 个回答，现在是 {len(plan)} 个，分几次跑（换一个 --state 和 --out）",
+                         f"at most {PER_JOB} answers a run, and this is {len(plan)}: split it, with another --state and --out"))
 
     estimate = sum(Decimal(ENGINES[e][2]) for e, _ in plan)
-    print(f"{len(questions)} 个问题 × {len(engines)} 家 AI = {len(plan)} 个回答，最多 ${estimate}，出错不收费。")
+    print(say(f"{len(questions)} 个问题 × {len(engines)} 家 AI = {len(plan)} 个回答，最多 ${estimate}，出错不收费。",
+              f"{len(questions)} question(s) x {len(engines)} assistant(s) = {len(plan)} answers: at most ${estimate}. Errors are not charged."))
     if not args.yes:
-        print("加 --yes 真跑。")
+        print(say("加 --yes 真跑。", "Add --yes to run it."))
         return
     need_key(SIGN_UP)
 
     state = Path(args.state)
     saved = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
     if saved and saved["plan"] != [list(p) for p in plan]:
-        parser.error(f"{args.state} 是另一批问题的下单记录，换一个 --state 和 --out")
+        parser.error(say(f"{args.state} 是另一批问题的下单记录，换一个 --state 和 --out", f"{args.state} belongs to another set of questions; give another --state and --out"))
     if not saved:
         quote = ask("jobs/quote", {"items": [{"capability": ENGINES[e][1], "params": {"prompt": q}} for e, q in plan]})
         if Decimal(quote["total_max_charge"]) > estimate:
-            raise SystemExit(f"实时报价 ${quote['total_max_charge']}，比上面写的 ${estimate} 高，没有提交。现价见 https://dataxapi.com/prices.json")
+            raise SystemExit(say(f"实时报价 ${quote['total_max_charge']}，比上面写的 ${estimate} 高，没有提交。现价见 https://dataxapi.com/prices.json",
+                                 f"The live quote is ${quote['total_max_charge']}, above the ${estimate} shown, so nothing was submitted. Current prices: https://dataxapi.com/prices.json"))
         saved = {"plan": plan, "submit": quote["submit"]["path"].split("/v1/", 1)[1], "ref": quote["quote_ref"],
                  "cap": quote["total_max_charge"], "key": str(uuid.uuid4())}
         state.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
@@ -119,14 +124,15 @@ def main() -> None:
         saved["job_id"] = job["job_id"]
         state.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
 
-    print(f"已提交，任务 {saved['job_id']}，等结果……")
+    print(say(f"已提交，任务 {saved['job_id']}，等结果……", f"Submitted as job {saved['job_id']}, waiting for the answers..."))
     deadline = time.time() + 20 * 60
     while True:
         job = ask(f"jobs/{saved['job_id']}")
         if job["status"] not in ("queued", "running", "pending", "processing"):
             break
         if time.time() > deadline:
-            raise SystemExit("20 分钟还没全部交付。稍后用同一条命令再跑，会接着取，不会重复下单。")
+            raise SystemExit(say("20 分钟还没全部交付。稍后用同一条命令再跑，会接着取，不会重复下单。",
+                                 "Not all delivered after 20 minutes. Run the same command later: it picks up this job and does not order again."))
         time.sleep(8)
 
     rows, hits, answered, spent = [], 0, 0, Decimal(0)
@@ -134,8 +140,8 @@ def main() -> None:
         name = ENGINES[engine][0]
         spent += Decimal(str(part.get("charged") or 0))
         if part["status"] != "delivered":
-            rows.append([name, question, "没取到", "", "", "", ""])
-            print(f"{name}：{question} 没取到", file=sys.stderr)
+            rows.append([name, question, say("没取到", "not fetched"), "", "", "", ""])
+            print(say(f"{name}：{question} 没取到", f"{name}: not fetched. {question}"), file=sys.stderr)
             continue
         item = ask(f"calls/{part['request_id']}/result")["item"]
         text = item.get("text") or ""
@@ -148,17 +154,23 @@ def main() -> None:
         # 有的平台只给来源列表，不说哪些真的引用了：照实写，不当成 0 个引用。
         unclear = [s for s in sources or [] if s.get("usage") == "unknown" and s.get("url")] if not cited else []
         domains = list(dict.fromkeys((urlsplit(s["url"]).hostname or "").removeprefix("www.") for s in cited or unclear))
-        pages = "平台没给来源" if sources is None else f"{len(unclear)} 个来源，没标明是否引用" if unclear else f"引用 {len(cited)} 个网页"
-        rows.append([name, question, {"answered": "有回答", "no_answer": "没有回答", "refused": "拒答"}.get(item["status"], item["status"]),
-                     ("提到了" if named else "没提到") if got else "", pages, "、".join(domains), text])
-        print(f"{name}：{'提到了' if named else '没提到'}，{pages}。{question}" if got else f"{name}：{rows[-1][2]}。{question}")
+        if sources is None:
+            pages = say("平台没给来源", "no sources given")
+        elif unclear:
+            pages = say(f"{len(unclear)} 个来源，没标明是否引用", f"{len(unclear)} source{'s' * (len(unclear) != 1)} listed, not marked as cited or not")
+        else:
+            pages = say(f"引用 {len(cited)} 个网页", f"{len(cited)} page{'s' * (len(cited) != 1)} cited")
+        state_name = {"answered": say("有回答", "answered"), "no_answer": say("没有回答", "no answer"), "refused": say("拒答", "refused")}.get(item["status"], item["status"])
+        mention = say("提到了" if named else "没提到", "named" if named else "not named")
+        rows.append([name, question, state_name, mention if got else "", pages, say("、", ", ").join(domains), text])
+        print(say(f"{name}：{mention}，{pages}。{question}", f"{name}: {mention}, {pages}. {question}") if got else say(f"{name}：{state_name}。{question}", f"{name}: {state_name}. {question}"))
 
     with Path(args.out).open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["AI", "问题", "状态", "有没有提到品牌", "引用情况", "引用或来源网站", "回答全文"])
+        writer.writerow(say("AI 问题 状态 有没有提到品牌 引用情况 引用或来源网站 回答全文", "assistant question status brand sources sites answer").split())
         for row in rows:
             writer.writerow(["'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v for v in row])
-    print(f"{answered} 个回答里 {hits} 个提到品牌。写到 {args.out}，实际花费 ${spent}。")
+    print(say(f"{answered} 个回答里 {hits} 个提到品牌。写到 {args.out}，实际花费 ${spent}。", f"{hits} of {answered} answers name the brand. Written to {args.out}. Charged ${spent}."))
 
 
 if __name__ == "__main__":
