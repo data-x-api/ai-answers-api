@@ -24,9 +24,9 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
-from dataxapi import BASE, need_key, say
+from dataxapi import BASE, need_key, say, urlopen
 
 SOURCE = say("gh-ai-answers-api", "gh-ai-answers-api-en")
 SIGN_UP = f"https://dataxapi.com/zh/signin/?button={SOURCE}"
