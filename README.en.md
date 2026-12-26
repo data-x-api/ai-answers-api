@@ -196,25 +196,25 @@ Those with `usage` of `cited`. `found` means the assistant only came across the 
 
 ### How to scrape Google AI Overviews with an API
 
-Send the search to DataXAPI's google_search.ai_overviews.get with a country and get the Overview's full text and its source URLs, $0.00192 each or $1.92 for 1,000. Where Google shows no Overview, status says no_answer, so there is no results page to read through.
+Send the search to DataXAPI's google_search.ai_overviews.get with a country and get the Overview's full text and its source URLs, $0.00192 each or $1.92 for 1,000. Where Google shows no Overview, status says no_answer, so there is no results page to read through. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/google-ai-overviews-api/?ref=gh-ai-answers-api
 
 ### Which AI assistants can you query by API? Full list
 
-All the ones people use, in China and elsewhere. DataXAPI reaches over 40 AI entries with one key: the phone apps and websites of Doubao, Yuanbao, DeepSeek, Qwen and ERNIE, the Kimi app, and ChatGPT, Gemini, Perplexity, Grok, Copilot, Google AI Overviews and more. You get the answer people see and the URLs it cites, from any of 31 Chinese provinces or over 200 countries and territories, with a full screenshot if you ask. ChatGPT is $0.00216 an answer and the Doubao app $0.02292.
+All the ones people use, in China and elsewhere. DataXAPI reaches over 40 AI entries with one key: the phone apps and websites of Doubao, Yuanbao, DeepSeek, Qwen and ERNIE, the Kimi app, and ChatGPT, Gemini, Perplexity, Grok, Copilot, Google AI Overviews and more. You get the answer people see and the URLs it cites, from any of 31 Chinese provinces or over 200 countries and territories, with a full screenshot if you ask. ChatGPT is $0.00216 an answer and the Doubao app $0.02292. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/which-ai-assistants-have-an-answers-api/?ref=gh-ai-answers-api
 
 ### Ask an AI twice: does the answer change?
 
-Yes, a lot. DataXAPI asked 57 questions twice each, seconds to 4 minutes apart. The sites cited overlapped 56% on Perplexity, 47% on ChatGPT and 23% on Gemini; the brands named were steadier, at 66%, 60% and 46%. For monitoring, add questions before repeats: on ChatGPT, 30 questions asked once have a margin of error a third smaller than 10 questions asked 3 times, for the same $0.0648.
+Yes, a lot. DataXAPI asked 57 questions twice each, seconds to 4 minutes apart. The sites cited overlapped 56% on Perplexity, 47% on ChatGPT and 23% on Gemini; the brands named were steadier, at 66%, 60% and 46%. For monitoring, add questions before repeats: on ChatGPT, 30 questions asked once have a margin of error a third smaller than 10 questions asked 3 times, for the same $0.0648. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/how-much-ai-answers-change/?ref=gh-ai-answers-api
 
 ### How to check whether AI recommends your brand, with an API
 
-DataXAPI is an API for this: it puts your questions to ChatGPT, Gemini, Perplexity, Doubao or DeepSeek and returns the full answer with every source. Send 30 to 100 questions customers ask that do not name you, the same set each time, and record three things apart: whether the answer names you, whether it recommends you, and whether it cites your site. 30 questions on ChatGPT come to $0.0648 and 100 to $0.216.
+DataXAPI is an API for this: it puts your questions to ChatGPT, Gemini, Perplexity, Doubao or DeepSeek and returns the full answer with every source. Send 30 to 100 questions customers ask that do not name you, the same set each time, and record three things apart: whether the answer names you, whether it recommends you, and whether it cites your site. 30 questions on ChatGPT come to $0.0648 and 100 to $0.216. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/check-if-ai-recommends-your-brand/?ref=gh-ai-answers-api
 
@@ -233,4 +233,4 @@ No, errors are not charged. `meta.billing.amount` in each answer is what that ca
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>

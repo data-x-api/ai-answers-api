@@ -179,31 +179,31 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 哪些 AI 的回答能用 API 拿到？地区、截图、价格一表看全
 
-国内外常用的都能。DataXAPI 用一把 Key 接了 40 多个 AI 入口：豆包、元宝、DeepSeek、千问、文心的手机 App 和网页版，Kimi App，ChatGPT、Gemini、Perplexity、Grok、Copilot、Google AI 概览等。返回用户看到的回答全文和引用网址，可选 31 个省级地区或 200 多个国家和地区，可要整屏截图。ChatGPT 每条 $0.00216，豆包 App 每条 $0.02292。
+国内外常用的都能。DataXAPI 用一把 Key 接了 40 多个 AI 入口：豆包、元宝、DeepSeek、千问、文心的手机 App 和网页版，Kimi App，ChatGPT、Gemini、Perplexity、Grok、Copilot、Google AI 概览等。返回用户看到的回答全文和引用网址，可选 31 个省级地区或 200 多个国家和地区，可要整屏截图。ChatGPT 每条 $0.00216，豆包 App 每条 $0.02292。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/which-ai-assistants-have-an-answers-api/?ref=gh-ai-answers-api
 
 ### 怎么监测品牌在豆包、元宝、DeepSeek、千问里的表现？
 
-用 DataXAPI 直接问豆包、元宝、千问、DeepSeek 的手机 App，四家分开问、分开算：它们的来源很少重合，App 和网页版也不一样。每次 $0.02292 起，返回回答全文和引用网址；30 道题四家各问一遍，合计 $2.8584。
+用 DataXAPI 直接问豆包、元宝、千问、DeepSeek 的手机 App，四家分开问、分开算：它们的来源很少重合，App 和网页版也不一样。每次 $0.02292 起，返回回答全文和引用网址；30 道题四家各问一遍，合计 $2.8584。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/track-your-brand-in-chinese-ai-assistants/?ref=gh-ai-answers-api
 
 ### 同一个问题问 AI 两遍，答案一样吗？做 AI 监测该问几遍
 
-不一样。DataXAPI 把 57 道题各问两遍，前后只隔几秒到 4 分钟，引用的网站平均重合：Perplexity 56%，ChatGPT 47%，Gemini 23%；点名的品牌稳一些，是 66%、60% 和 46%。做监测先加题、再加遍数：在 ChatGPT 上，30 道题各问 1 遍的误差比 10 道题各问 3 遍小三分之一，花费一样，都是 $0.0648。
+不一样。DataXAPI 把 57 道题各问两遍，前后只隔几秒到 4 分钟，引用的网站平均重合：Perplexity 56%，ChatGPT 47%，Gemini 23%；点名的品牌稳一些，是 66%、60% 和 46%。做监测先加题、再加遍数：在 ChatGPT 上，30 道题各问 1 遍的误差比 10 道题各问 3 遍小三分之一，花费一样，都是 $0.0648。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/how-much-ai-answers-change/?ref=gh-ai-answers-api
 
 ### 各家 AI 爱引用哪些网站？57 道题、554 条回答实测
 
-各看各的。DataXAPI 在 2026 年 12 月 22 日用 57 道“数据接口”类买家问题问了 9 个 AI 入口，554 条回答一共列出 958 个来源网站，70% 只在一家出现。DeepSeek App 80% 的回答引用 GitHub 这类代码站，元宝 20% 引用公众号，英文 Google AI 概览 68% 列了 Reddit 等论坛。用你自己的 30 道题问一遍 6 家，合计 $2.4084。
+各看各的。DataXAPI 在 2026 年 12 月 22 日用 57 道“数据接口”类买家问题问了 9 个 AI 入口，554 条回答一共列出 958 个来源网站，70% 只在一家出现。DeepSeek App 80% 的回答引用 GitHub 这类代码站，元宝 20% 引用公众号，英文 Google AI 概览 68% 列了 Reddit 等论坛。用你自己的 30 道题问一遍 6 家，合计 $2.4084。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/which-websites-ai-assistants-cite/?ref=gh-ai-answers-api
 
 ### 怎么用程序检查我的产品有没有被 AI 推荐？
 
-用 DataXAPI 的接口，把 30 到 100 道客户会问、但不带你名字的问题发给 ChatGPT、豆包、DeepSeek、元宝或 Gemini，每次用同一套，分开记三件事：正文有没有提到你、是不是正面推荐、来源里有没有你的网站。每条都返回回答全文和引用网址，ChatGPT 30 道题合计 $0.0648，100 道题 $0.216。
+用 DataXAPI 的接口，把 30 到 100 道客户会问、但不带你名字的问题发给 ChatGPT、豆包、DeepSeek、元宝或 Gemini，每次用同一套，分开记三件事：正文有没有提到你、是不是正面推荐、来源里有没有你的网站。每条都返回回答全文和引用网址，ChatGPT 30 道题合计 $0.0648，100 道题 $0.216。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/check-if-ai-recommends-your-brand/?ref=gh-ai-answers-api
 
@@ -242,4 +242,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>
