@@ -34,6 +34,7 @@ curl "https://api.dataxapi.com/v1/jobs/quote" \
 
 | 脚本 | 做什么 | 先看要花多少 |
 |---|---|---|
+| [weekly.py](examples/weekly.py) | 用 HubSpot 测 30 道题，三端实扣 $0.5202。核价后加 `--yes` 确认，下周原命令看变化。[题表、结果样表和账单](examples/weekly.md) | `cd examples && python3 weekly.py --brand HubSpot --max-spend 0.53` |
 | [brand_check.py](examples/brand_check.py) | 一批问题问几家 AI，看回答里有没有提到你的品牌、引用了哪些网站，存成 CSV | `cd examples && python3 brand_check.py --brand DataXAPI --engine doubao,chatgpt '小红书数据 API 哪家好'` |
 
 ## 真实返回长什么样
