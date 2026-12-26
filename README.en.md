@@ -35,6 +35,7 @@ Or run a script from `examples/`. They need Python 3.9 or later and nothing else
 
 | Script | What it does | Command |
 |---|---|---|
+| [weekly.py](examples/weekly.py) | Track HubSpot on three endpoints for 30 questions ($0.5202 recorded). Add `--yes` to confirm and repeat next week for changes. [CSV, sample report and bill](examples/weekly.md) | `cd examples && python3 weekly.py --brand HubSpot --max-spend 0.53 --english` |
 | [brand_check.py](examples/brand_check.py) | Ask several assistants a list of questions, see whether each answer names your brand and which sites it cites, and save it all as CSV | `cd examples && python3 brand_check.py --brand Acme --engine chatgpt,perplexity,gemini --english "best CRM for a small team"` |
 
 Step by step, with the output of real runs: [Is my brand recommended by ChatGPT?](https://github.com/data-x-api/dataxapi/blob/main/docs/guides/is-my-brand-recommended-by-chatgpt.md).

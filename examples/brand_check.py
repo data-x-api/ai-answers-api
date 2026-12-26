@@ -46,11 +46,11 @@ ENGINES = {
 PER_JOB = 60  # 一单最多 60 个回答
 
 
-def ask(path: str, body: dict | None = None, **headers: str) -> dict:
+def ask(path: str, body: dict | None = None, *, source: str = SOURCE, **headers: str) -> dict:
     request = Request(
         BASE + path,
         data=None if body is None else json.dumps(body).encode(),
-        headers={"Authorization": f"Bearer {os.environ['DATAXAPI_API_KEY']}", "X-Source": SOURCE, "User-Agent": SOURCE,
+        headers={"Authorization": f"Bearer {os.environ['DATAXAPI_API_KEY']}", "X-Source": source, "User-Agent": source,
                  "Content-Type": "application/json", **{k.replace("_", "-"): v for k, v in headers.items()}},
     )
     for wait in (3, 10, None):
@@ -66,6 +66,11 @@ def ask(path: str, body: dict | None = None, **headers: str) -> dict:
                 except ValueError:
                     pass
                 raise SystemExit(say(f"没成：{text}（HTTP {error.code}）", f"Failed: {text} (HTTP {error.code})")) from error
+            if error.code == 429:
+                try:
+                    wait = max(wait, min(60, int(json.loads(text).get("retry_after_seconds") or 60)))
+                except (AttributeError, TypeError, ValueError):
+                    wait = 60
         except OSError as error:
             if wait is None:
                 raise SystemExit(say(f"连不上接口：{error}。稍后用同一条命令再跑，会接着取。", f"Cannot reach the API: {error}. Run the same command again later and it picks up where it stopped.")) from error

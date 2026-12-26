@@ -1,0 +1,4 @@
+﻿本轮,上轮,接口,问题,状态,提到,上轮提到,提及变化,来源列表,引用,仅搜到,用途不明,新增明确引用,不再明确引用,美元,错误,品牌,回答
+2026-12-21,2026-12-14,chatgpt.answers.get,Which CRM for a small team?,answered,1,0,1,available,https://example.com/new,https://example.com/blog,,https://example.com/new,https://example.com/old,0,,acme,Try Acme.
+2026-12-21,2026-12-14,doubao.answers.get,Which CRM for a small team?,answered,0,1,-1,available,,,https://example.com/post,N/A,N/A,0,,acme,Try a spreadsheet.
+2026-12-21,2026-12-14,deepseek.answers.get,Which CRM for a small team?,no_answer,,,,incomplete,,,,N/A,N/A,0,,acme,
