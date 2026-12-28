@@ -233,4 +233,4 @@ No, errors are not charged. `meta.billing.amount` in each answer is what that ca
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 1c94505808e40aac, price book 190; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
