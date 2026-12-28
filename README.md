@@ -4,7 +4,7 @@
 
 把一个问题发给豆包、DeepSeek、元宝、千问、ChatGPT、Perplexity、Google AI 概览等，拿回用户看到的完整回答和它引用的网页，用来做品牌监测和 GEO。52 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ai-answers-api) Key 都能调，按次付费，$0.00156 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
-[免费拿 Key：注册送 $0.10 试用，在这里最多 64 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-ai-answers-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) · [接进 AI（MCP）](#接进-aimcp)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
+[免费拿 Key：注册送 $0.10 试用，在这里最多 64 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-ai-answers-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
 ## 能用来做什么
 
@@ -16,6 +16,20 @@
 | 看千问的回答和来源 | [`qwen.answers.get`](https://dataxapi.com/zh/apis/qwen/answers/get/?ref=gh-ai-answers-api) | $0.0075 一次 |  |
 | 看 ChatGPT 的回答和引用 | [`chatgpt.answers.get`](https://dataxapi.com/zh/apis/chatgpt/answers/get/?ref=gh-ai-answers-api) | $0.00216 一次 |  |
 | 看 Google AI 概览 | [`google_search.ai_overviews.get`](https://dataxapi.com/zh/apis/google_search/ai_overviews/get/?ref=gh-ai-answers-api) | $0.00192 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/answers/google-ai-overviews-api.md) |
+
+## 让 AI 直接用：一条命令接好
+
+WorkBuddy、Claude Code、Codex、Cursor 都能这样接。[先注册](https://dataxapi.com/zh/signin/?button=gh-ai-answers-api)（免费试用，不用绑卡），电脑装好 Node.js 20 以上，把要接的客户端打开过一次再退出，然后在终端运行：
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+核对浏览器里的验证码，点同意就接好了，不用复制 Key。它先备份原来的配置，只加 DataXAPI 这一项；想撤销，末尾加 `--undo`。重开客户端，直接说：
+
+> 把“适合小团队的 CRM 有哪些”问一遍豆包和 ChatGPT，看有没有提到我们，引用了哪些网站
+
+查接口和价格免费，可以让它先报价再取。别的客户端看[手动配置](#接进-aimcp)。
 
 ## 快速开始
 
@@ -152,7 +166,7 @@ curl "https://api.dataxapi.com/v1/jobs/quote" \
 
 ## 接进 AI（MCP）
 
-Claude Code：
+一条命令接好的办法在[上面](#让-ai-直接用一条命令接好)。要自己配，先拿 Key。Claude Code：
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -242,4 +256,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 1c94505808e40aac、价格版本 190；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 9194569bbaff070c、价格版本 191；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>

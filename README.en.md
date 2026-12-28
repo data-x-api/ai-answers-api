@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 This AI answers API from DataXAPI sends your question to ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Overviews or a Chinese assistant such as DeepSeek, Doubao or Qwen, and returns the full answer with the pages it cites. There are 52 endpoints from $0.00156 an answer, and you need no account with any of them. Use it to track whether AI names your brand and which sources it reads. Errors are not charged.
 
-[Get a key](https://dataxapi.com/signin/?button=gh-ai-answers-api) ($0.10 of free trial credit, up to 64 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ai-answers-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ai-answers-api) · [Use it from an AI (MCP)](#use-it-in-claude-cursor-or-chatgpt-mcp)
+[Get a key](https://dataxapi.com/signin/?button=gh-ai-answers-api) ($0.10 of free trial credit, up to 64 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ai-answers-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ai-answers-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
 ## What you can do
 
@@ -16,6 +16,20 @@ This AI answers API from DataXAPI sends your question to ChatGPT, Perplexity, Ge
 | Google AI Overviews for a query | [`google_search.ai_overviews.get`](https://dataxapi.com/apis/google_search/ai_overviews/get/?ref=gh-ai-answers-api) | $0.00192 a call |  |
 | What DeepSeek answers on its website | [`deepseek.web.answers.get`](https://dataxapi.com/apis/deepseek/web/answers/get/?ref=gh-ai-answers-api) | From $0.02292, at most $0.06876 with every option |  |
 | What Doubao answers | [`doubao.answers.get`](https://dataxapi.com/apis/doubao/answers/get/?ref=gh-ai-answers-api) | $0.0075 a call |  |
+
+## Let your AI use it: one command
+
+Works for Claude Code, Codex, Cursor and WorkBuddy. [Sign up](https://dataxapi.com/signin/?button=gh-ai-answers-api) (free trial, no card), install Node.js 20 or later, open the client once and quit it, then run:
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+Check the code in your browser and approve. There is no key to copy. It backs up your config and adds only the DataXAPI entry; add `--undo` to remove it. Open the client again and ask:
+
+> Ask ChatGPT and Perplexity for the best CRM for a small team. Do they name us, and which sites do they cite?
+
+Looking up endpoints and prices is free, so you can have it quote first. For other clients, see [manual setup](#use-it-in-claude-cursor-or-chatgpt-mcp).
 
 ## Quick start
 
@@ -155,7 +169,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 ## Use it in Claude, Cursor or ChatGPT (MCP)
 
-Claude Code:
+The one-command way is [above](#let-your-ai-use-it-one-command). To set it up by hand, get a key first. Claude Code:
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -233,4 +247,4 @@ No, errors are not charged. `meta.billing.amount` in each answer is what that ca
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 1c94505808e40aac, price book 190; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 9194569bbaff070c, price book 191; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
