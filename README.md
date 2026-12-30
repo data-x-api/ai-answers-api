@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-把一个问题发给豆包、DeepSeek、元宝、千问、ChatGPT、Perplexity、Google AI 概览等，拿回用户看到的完整回答和它引用的网页，用来做品牌监测和 GEO。52 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ai-answers-api) Key 都能调，按次付费，$0.00156 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+把一个问题发给豆包、DeepSeek、元宝、千问、ChatGPT、Perplexity、Google AI 概览等，拿回用户看到的完整回答和它引用的网页，用来做品牌监测和 GEO。53 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ai-answers-api) Key 都能调，按次付费，$0.00156 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 64 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-ai-answers-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -65,7 +65,7 @@ curl "https://api.dataxapi.com/v1/jobs/quote" \
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 52 个接口
+## 全部 53 个接口
 
 ### 豆包
 
@@ -97,6 +97,7 @@ curl "https://api.dataxapi.com/v1/jobs/quote" \
 | [千问网页版回答与引用](https://dataxapi.com/zh/apis/qwen/answers/get/?ref=gh-ai-answers-api) | 把问题发给网页版千问，取回回答全文、引用网页和搜索词。 | $0.0075 一次 | `qwen.answers.get` |
 | [千问 App 回答与引用](https://dataxapi.com/zh/apis/qwen/app/answers/get/?ref=gh-ai-answers-api) | 把问题发给千问的手机 App 端，取回用户看到的回答全文和引用的网页。可选整屏截图或仅提到品牌时截图。用登录账号采集，回答可能受账号习惯影响。 | $0.02292 起，选项全开一次最多 $0.04584 | `qwen.app.answers.get` |
 | [千问网页版回答与截图](https://dataxapi.com/zh/apis/qwen/web/answers/get/?ref=gh-ai-answers-api) | 查看指定省份的千问网页回答、检索词和引用来源。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。 | $0.02292 起，选项全开一次最多 $0.06876 | `qwen.web.answers.get` |
+| [千问购物问答与商品卡](https://dataxapi.com/zh/apis/qwen/shopping/get/?ref=gh-ai-answers-api) | 按问题取千问完整导购回答和实际推荐的商品卡，含商品编号、店名、标价、销量展示值和原始顺位。 | $0.06 一次 | `qwen.shopping.get` |
 
 ### ChatGPT
 
@@ -256,4 +257,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 567d45f03acc203c、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>

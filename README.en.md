@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-This AI answers API from DataXAPI sends your question to ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Overviews or a Chinese assistant such as DeepSeek, Doubao or Qwen, and returns the full answer with the pages it cites. There are 52 endpoints from $0.00156 an answer, and you need no account with any of them. Use it to track whether AI names your brand and which sources it reads. Errors are not charged.
+This AI answers API from DataXAPI sends your question to ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Overviews or a Chinese assistant such as DeepSeek, Doubao or Qwen, and returns the full answer with the pages it cites. There are 53 endpoints from $0.00156 an answer, and you need no account with any of them. Use it to track whether AI names your brand and which sources it reads. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-ai-answers-api) ($0.10 of free trial credit, up to 64 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ai-answers-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ai-answers-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
@@ -68,7 +68,7 @@ The CSV also has the full text of each answer. Ask the same question again and t
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 52 endpoints
+## All 53 endpoints
 
 ### ChatGPT
 
@@ -137,6 +137,7 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | [Qwen web answers](https://dataxapi.com/apis/qwen/answers/get/?ref=gh-ai-answers-api) | Send a question to Alibaba's Qwen on the web and get the full answer, the pages it cites and its searches. | $0.0075 a call | `qwen.answers.get` |
 | [Qwen app answers](https://dataxapi.com/apis/qwen/app/answers/get/?ref=gh-ai-answers-api) | Send a question to Alibaba's Qwen app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Collected while signed in. Account history may affect the answer. | From $0.02292, at most $0.04584 with every option | `qwen.app.answers.get` |
 | [Qwen web answers with optional screenshots](https://dataxapi.com/apis/qwen/web/answers/get/?ref=gh-ai-answers-api) | See how Qwen answers on the web in a given province, including searches and sources. Options include province, thinking mode, full or mention-only screenshots. | From $0.02292, at most $0.06876 with every option | `qwen.web.answers.get` |
+| [Qwen shopping answers with product cards](https://dataxapi.com/apis/qwen/shopping/get/?ref=gh-ai-answers-api) | Get a Qwen shopping answer with any product cards, including stores, prices and positions. | $0.06 a call | `qwen.shopping.get` |
 
 ### ERNIE, Kimi, Zhipu, Metaso, Quark, Spark and Afu
 
@@ -247,4 +248,4 @@ No, errors are not charged. `meta.billing.amount` in each answer is what that ca
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 567d45f03acc203c, price book 192; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
