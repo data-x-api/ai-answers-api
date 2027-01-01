@@ -46,6 +46,10 @@ ENGINES = {
 PER_JOB = 60  # 一单最多 60 个回答
 
 
+class QuoteExpired(SystemExit):
+    """The service explicitly refused an expired quote before accepting an order."""
+
+
 def ask(path: str, body: dict | None = None, *, source: str = SOURCE, **headers: str) -> dict:
     request = Request(
         BASE + path,
@@ -61,11 +65,16 @@ def ask(path: str, body: dict | None = None, *, source: str = SOURCE, **headers:
             text = error.read().decode("utf-8", "replace")
             # 同一个幂等键重发是安全的：已经下过的单不会再下一次。
             if wait is None or error.code not in (429, 500, 502, 503, 504):
+                failure = SystemExit
                 try:
-                    text = json.loads(text).get(say("message_zh", "message")) or text
+                    detail = json.loads(text)
+                    text = detail.get(say("message_zh", "message")) or text
+                    if (error.code == 400 and detail.get("code") == "invalid_params" and
+                            detail.get("param") == "quote_ref" and detail.get("reason") == "quote_expired"):
+                        failure = QuoteExpired
                 except ValueError:
                     pass
-                raise SystemExit(say(f"没成：{text}（HTTP {error.code}）", f"Failed: {text} (HTTP {error.code})")) from error
+                raise failure(say(f"没成：{text}（HTTP {error.code}）", f"Failed: {text} (HTTP {error.code})")) from error
             if error.code == 429:
                 try:
                     wait = max(wait, min(60, int(json.loads(text).get("retry_after_seconds") or 60)))
