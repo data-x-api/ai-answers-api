@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-把一个问题发给豆包、DeepSeek、元宝、千问、ChatGPT、Perplexity、Google AI 概览等，拿回用户看到的完整回答和它引用的网页，用来做品牌监测和 GEO。53 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ai-answers-api) Key 都能调，按次付费，$0.00156 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+把一个问题发给豆包、DeepSeek、元宝、千问、ChatGPT、Perplexity、Google AI 概览等，拿回用户看到的完整回答和它引用的网页，用来做品牌监测和 GEO。51 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-ai-answers-api) Key 都能调，按次付费，$0.00156 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 64 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-ai-answers-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -65,7 +65,7 @@ curl "https://api.dataxapi.com/v1/jobs/quote" \
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 53 个接口
+## 全部 51 个接口
 
 ### 豆包
 
@@ -140,14 +140,12 @@ curl "https://api.dataxapi.com/v1/jobs/quote" \
 
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
-| [文心网页版回答与引用](https://dataxapi.com/zh/apis/ernie/answers/get/?ref=gh-ai-answers-api) | 把问题发给网页版文心，取回回答全文和引用的网页。 | $0.00252 一次 | `ernie.answers.get` |
 | [智谱清言回答与引用](https://dataxapi.com/zh/apis/zhipu/answers/get/?ref=gh-ai-answers-api) | 把问题发给网页版智谱，取回回答全文和引用的网页。官方分享链接拿到才给。 | $0.07608 一次 | `zhipu.answers.get` |
 | [秘塔 AI 搜索回答](https://dataxapi.com/zh/apis/metaso/answers/get/?ref=gh-ai-answers-api) | 把问题交给秘塔 AI 搜索，取回回答全文和它列出的来源。官方分享链接拿到才给。 | $0.07608 一次 | `metaso.answers.get` |
 | [蚂蚁阿福回答与引用](https://dataxapi.com/zh/apis/afu/answers/get/?ref=gh-ai-answers-api) | 把健康类问题发给蚂蚁阿福网页版，取回回答全文和引用来源，适合医药和健康品牌。可选31 个省级地区、深度思考、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。 | $0.02652 起，选项全开一次最多 $0.07236 | `afu.answers.get` |
 | [夸克 AI 搜索回答](https://dataxapi.com/zh/apis/quark/search/get/?ref=gh-ai-answers-api) | 取夸克搜索里 AI 对一个问题的回答和引用的网页。可选31 个省级地区、整屏截图或仅提到品牌时截图。 | $0.02292 起，选项全开一次最多 $0.04584 | `quark.search.get` |
 | [夸克对话回答](https://dataxapi.com/zh/apis/quark/chat/get/?ref=gh-ai-answers-api) | 把问题发给夸克的 AI 对话，取回回答全文和引用的网页。可选31 个省级地区、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。 | $0.02292 起，选项全开一次最多 $0.04584 | `quark.chat.get` |
 | [文心 App 回答与引用](https://dataxapi.com/zh/apis/ernie/app/answers/get/?ref=gh-ai-answers-api) | 把问题发给文心的手机 App 端，取回用户看到的回答全文和引用的网页。可选整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。用登录账号采集，回答可能受账号习惯影响。 | $0.02652 起，选项全开一次最多 $0.04944 | `ernie.app.answers.get` |
-| [文心网页版回答（完整档）](https://dataxapi.com/zh/apis/ernie/full/answers/get/?ref=gh-ai-answers-api) | 取网页版文心的完整回答和全部引用，问题最长 1,000 个字符。 | $0.0075 一次 | `ernie.full.answers.get` |
 | [文心网页版回答与截图](https://dataxapi.com/zh/apis/ernie/web/answers/get/?ref=gh-ai-answers-api) | 查文心网页回答的来源和推荐追问，附带出现的商品、视频和咨询卡。可选31 个省级地区、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。 | $0.02292 起，选项全开一次最多 $0.04584 | `ernie.web.answers.get` |
 | [Kimi App 回答与引用](https://dataxapi.com/zh/apis/kimi/app/answers/get/?ref=gh-ai-answers-api) | 取 Kimi 手机 App 的回答原文和引用来源，看它搜了哪些词。可选深度思考、整屏截图或仅提到品牌时截图。开启截图后，官方分享链接拿到才给。用登录账号采集，回答可能受账号习惯影响。 | $0.02292 起，选项全开一次最多 $0.06876 | `kimi.app.answers.get` |
 | [讯飞星火网页版回答与来源](https://dataxapi.com/zh/apis/spark/answers/get/?ref=gh-ai-answers-api) | 取讯飞星火网页回答、来源摘要和检索步骤，有推理过程时一并返回。官方分享链接拿到才给。 | $0.07608 一次 | `spark.answers.get` |
@@ -257,4 +255,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 d47997e3f68b38b0、价格版本 197；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 b69f90945cac4a0f、价格版本 202；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-ai-answers-api) 为准。</sub>

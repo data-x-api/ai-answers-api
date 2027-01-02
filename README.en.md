@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-This AI answers API from DataXAPI sends your question to ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Overviews or a Chinese assistant such as DeepSeek, Doubao or Qwen, and returns the full answer with the pages it cites. There are 53 endpoints from $0.00156 an answer, and you need no account with any of them. Use it to track whether AI names your brand and which sources it reads. Errors are not charged.
+This AI answers API from DataXAPI sends your question to ChatGPT, Perplexity, Gemini, Claude, Copilot, Grok, Google AI Overviews or a Chinese assistant such as DeepSeek, Doubao or Qwen, and returns the full answer with the pages it cites. There are 51 endpoints from $0.00156 an answer, and you need no account with any of them. Use it to track whether AI names your brand and which sources it reads. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-ai-answers-api) ($0.10 of free trial credit, up to 64 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-ai-answers-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-ai-answers-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
@@ -68,7 +68,7 @@ The CSV also has the full text of each answer. Ask the same question again and t
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 53 endpoints
+## All 51 endpoints
 
 ### ChatGPT
 
@@ -143,14 +143,12 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 
 | Endpoint | What you get | Price | ID |
 |---|---|---|---|
-| [ERNIE web answers](https://dataxapi.com/apis/ernie/answers/get/?ref=gh-ai-answers-api) | Send a question to Baidu's ERNIE on the web and get the full answer and the pages it cites. | $0.00252 a call | `ernie.answers.get` |
 | [Zhipu AI answers](https://dataxapi.com/apis/zhipu/answers/get/?ref=gh-ai-answers-api) | Send a question to Zhipu's assistant on the web and get the full answer and the pages it cites. Official share links are included when available. | $0.07608 a call | `zhipu.answers.get` |
 | [Metaso AI search answers](https://dataxapi.com/apis/metaso/answers/get/?ref=gh-ai-answers-api) | Ask Metaso, a Chinese AI search engine, a question and get the full answer and the sources it lists. Official share links are included when available. | $0.07608 a call | `metaso.answers.get` |
 | [Ant Afu answers](https://dataxapi.com/apis/afu/answers/get/?ref=gh-ai-answers-api) | Send a health question to Ant Group's Afu on the web and get the full answer and its sources. Options include province, thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. | From $0.02652, at most $0.07236 with every option | `afu.answers.get` |
 | [Quark AI search answers](https://dataxapi.com/apis/quark/search/get/?ref=gh-ai-answers-api) | Get the AI answer inside Quark search, Alibaba's search app, and the pages it cites. Options include province, full or mention-only screenshots. | From $0.02292, at most $0.04584 with every option | `quark.search.get` |
 | [Quark chat answers](https://dataxapi.com/apis/quark/chat/get/?ref=gh-ai-answers-api) | Send a question to Quark's AI chat and get the full answer and the pages it cites. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots. | From $0.02292, at most $0.04584 with every option | `quark.chat.get` |
 | [ERNIE app answers](https://dataxapi.com/apis/ernie/app/answers/get/?ref=gh-ai-answers-api) | Send a question to Baidu's ERNIE app and get the answer users see and the pages it cites. Options include full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer. | From $0.02652, at most $0.04944 with every option | `ernie.app.answers.get` |
-| [ERNIE web answers (full)](https://dataxapi.com/apis/ernie/full/answers/get/?ref=gh-ai-answers-api) | Get the complete ERNIE web answer with all of its citations, for questions up to 1,000 characters. | $0.0075 a call | `ernie.full.answers.get` |
 | [ERNIE web answers with optional screenshots](https://dataxapi.com/apis/ernie/web/answers/get/?ref=gh-ai-answers-api) | Get ERNIE’s web response with sources, follow-ups and any product, video or consultation cards shown. Options include province, full or mention-only screenshots. Official share links are included when available with screenshots. | From $0.02292, at most $0.04584 with every option | `ernie.web.answers.get` |
 | [Kimi app answers](https://dataxapi.com/apis/kimi/app/answers/get/?ref=gh-ai-answers-api) | See the response in the Kimi mobile app, including the sources it cites and the searches it ran. Options include thinking mode, full or mention-only screenshots. Official share links are included when available with screenshots. Collected while signed in. Account history may affect the answer. | From $0.02292, at most $0.06876 with every option | `kimi.app.answers.get` |
 | [iFLYTEK Spark web answers](https://dataxapi.com/apis/spark/answers/get/?ref=gh-ai-answers-api) | Get Spark’s web answer, source snippets, search steps and any reasoning it provides. Official share links are included when available. | $0.07608 a call | `spark.answers.get` |
@@ -248,4 +246,4 @@ No, errors are not charged. `meta.billing.amount` in each answer is what that ca
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog d47997e3f68b38b0, price book 197; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog b69f90945cac4a0f, price book 202; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-ai-answers-api) has the current ones.</sub>
